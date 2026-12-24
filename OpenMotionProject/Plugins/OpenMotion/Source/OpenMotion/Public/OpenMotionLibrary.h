@@ -23,7 +23,7 @@ class OPENMOTION_API UOpenMotionLibrary : public UBlueprintFunctionLibrary
 public:
 
     // -----------------------------------------------------------------------
-    // FABRIK � quick-start helpers
+    // FABRIK - quick-start helpers
     // -----------------------------------------------------------------------
 
     /** Create a new empty FABRIK structure. */
@@ -39,7 +39,7 @@ public:
 
     /**
      * Convenience: create a simple unconstrained chain of NumBones bones,
-     * add it to a structure, and return the structure � ready to solve.
+     * add it to a structure, and return the structure - ready to solve.
      */
     UFUNCTION(BlueprintCallable, Category = "OpenMotion|FABRIK",
         meta = (WorldContext = "WorldContextObject"))

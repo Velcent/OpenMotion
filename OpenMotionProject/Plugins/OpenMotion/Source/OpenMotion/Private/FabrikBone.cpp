@@ -106,11 +106,10 @@ TArray<float> UFabrikBone::GetEndLocationAsArray()
 void UFabrikBone::SetLineWidth(float InLineWidth)
 {
 	// If the specified argument is within the valid range then set it...
-	/*if (lineWidth >= FabrikBone3D.MIN_LINE_WIDTH && lineWidth <= FabrikBone3D.MAX_LINE_WIDTH)
+	if (lineWidth >= FabrikBone3D.MIN_LINE_WIDTH && lineWidth <= FabrikBone3D.MAX_LINE_WIDTH)
 	{
-	*/
-		//mLineWidth = lineWidth;
-	/*}
+		mLineWidth = lineWidth;
+	}
 	else // ...otherwise throw an IllegalArgumentException.
 	{
 
@@ -120,7 +119,7 @@ void UFabrikBone::SetLineWidth(float InLineWidth)
 
 			FabrikBone3D.MAX_LINE_WIDTH + " inclusive.");
 
-	}*
+	}
 }*/
 
 FString UFabrikBone::GetDebugMsg()

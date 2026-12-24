@@ -100,7 +100,7 @@ void AFabrikDemoActor::DrawChain(UFabrikChain* Chain)
 				PointSize,  					//size
 				FColor(255, 0, 255),  //pink
 				false,  				//persistent (never goes away)
-				0.03 					//point leaves a trail on moving object
+				0.03f 					//point leaves a trail on moving object
 			);
 		}
 		DrawDebugPoint(
@@ -109,7 +109,7 @@ void AFabrikDemoActor::DrawChain(UFabrikChain* Chain)
 			PointSize,  					//size
 			FColor(255, 0, 255),  //pink
 			false,  				//persistent (never goes away)
-			0.03 					//point leaves a trail on moving object
+			0.03f 					//point leaves a trail on moving object
 		);
 
 		DrawDebugLine(

@@ -69,10 +69,10 @@ struct OPENMOTION_API FMotionFeature
 {
     GENERATED_BODY()
 
-    UPROPERTY(BlueprintReadOnly) TArray<FVector> BonePositions;   // 5 entries
-    UPROPERTY(BlueprintReadOnly) TArray<FVector> BoneVelocities;  // 5 entries
-    UPROPERTY(BlueprintReadOnly) TArray<FVector> Trajectory;      // 3 entries
-    UPROPERTY(BlueprintReadOnly) TArray<FVector> TrajectoryDirs;  // 3 entries
+    UPROPERTY(BlueprintReadOnly, Category = "OpenMotion") TArray<FVector> BonePositions;   // 5 entries
+    UPROPERTY(BlueprintReadOnly, Category = "OpenMotion") TArray<FVector> BoneVelocities;  // 5 entries
+    UPROPERTY(BlueprintReadOnly, Category = "OpenMotion") TArray<FVector> Trajectory;      // 3 entries
+    UPROPERTY(BlueprintReadOnly, Category = "OpenMotion") TArray<FVector> TrajectoryDirs;  // 3 entries
 
     void Init()
     {
@@ -96,9 +96,9 @@ struct OPENMOTION_API FMotionFrame
 {
     GENERATED_BODY()
 
-    UPROPERTY(BlueprintReadOnly) FMotionFeature Feature;
-    UPROPERTY(BlueprintReadOnly) float  Time         = 0.f;
-    UPROPERTY(BlueprintReadOnly) int32  AnimIndex    = INDEX_NONE;
+    UPROPERTY(BlueprintReadOnly, Category = "OpenMotion") FMotionFeature Feature;
+    UPROPERTY(BlueprintReadOnly, Category = "OpenMotion") float  Time         = 0.f;
+    UPROPERTY(BlueprintReadOnly, Category = "OpenMotion") int32  AnimIndex    = INDEX_NONE;
 };
 
 

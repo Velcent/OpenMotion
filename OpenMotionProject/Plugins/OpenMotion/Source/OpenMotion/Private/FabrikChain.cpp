@@ -1003,7 +1003,7 @@ void UFabrikChain::ConnectToStructure(UFabrikStructure* InStructure, int InChain
 	int NumChains = InStructure->NumChains;
 	if (InChainNumber > NumChains)
 	{
-		UE_LOG(OpenMotionLog, Error, TEXT("Structure does not contain chain %d — it has %d chains."),
+		UE_LOG(OpenMotionLog, Error, TEXT("Structure does not contain chain %d - it has %d chains."),
 			InChainNumber, NumChains);
 	}
 
@@ -1011,7 +1011,7 @@ void UFabrikChain::ConnectToStructure(UFabrikStructure* InStructure, int InChain
 	int NumBonesL = InStructure->Chains[InChainNumber]->NumBones;
 	if (InBoneNumber > NumBonesL)
 	{ 
-		UE_LOG(OpenMotionLog, Error, TEXT("Chain %d does not contain bone %d — it has %d bones."),
+		UE_LOG(OpenMotionLog, Error, TEXT("Chain %d does not contain bone %d - it has %d bones."),
 			InChainNumber, InBoneNumber, NumBonesL);
 	}
 

@@ -136,7 +136,7 @@ void UFabrikStructure::ConnectChain(UFabrikChain* InNewChain, int InExistingChai
 	if (InExistingChainNumber > NumChains)
 	{
 		UE_LOG(OpenMotionLog, Error,
-			TEXT("Cannot connect to chain %d — structure only has %d chains (zero-indexed)."),
+			TEXT("Cannot connect to chain %d - structure only has %d chains (zero-indexed)."),
 			InExistingChainNumber, NumChains);
 	}
 
@@ -144,7 +144,7 @@ void UFabrikStructure::ConnectChain(UFabrikChain* InNewChain, int InExistingChai
 	if (InExistingBoneNumber > Chains[InExistingChainNumber]->NumBones)
 	{
 		UE_LOG(OpenMotionLog, Error,
-			TEXT("Cannot connect to bone %d of chain %d — chain only has %d bones (zero-indexed)."),
+			TEXT("Cannot connect to bone %d of chain %d - chain only has %d bones (zero-indexed)."),
 			InExistingBoneNumber, InExistingChainNumber,
 			Chains[InExistingChainNumber]->NumBones);
 	}

@@ -4,6 +4,7 @@
 #include "Engine/SkeletalMesh.h"
 #include "Animation/AnimSequence.h"
 #include "Animation/AnimTypes.h"     // FSkeletonPoseBoneIndex, FAnimExtractContext
+#include "Animation/Skeleton.h"      // USkeleton (GetReferenceSkeleton)
 #include "OpenMotion.h"
 
 // -----------------------------------------------------------------------

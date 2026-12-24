@@ -4,7 +4,9 @@
 #include "OpenMotionComponent.h"
 #include "..\Public\OpenMotionComponent.h"
 
-#include "Engine.h"
+#include "Engine/Engine.h"      // GEngine
+#include "Engine/World.h"       // UWorld
+#include "DrawDebugHelpers.h"   // DrawDebugLine, DrawDebugSphere
 //#include "Kismet/KismetSystemLibrary.h"
 #include "Kismet/KismetMathLibrary.h"
 #include "Kismet/GameplayStatics.h"
@@ -303,7 +305,7 @@ FArmTransforms UOpenMotionComponent::SetElbowBasePosition(bool bIsLeftArm, FVect
 	float CRule = CosineRule(CharacterSettings.LowerArmLength, CharacterSettings.UpperArmLength, LUpperArmToHandLen);
 	float LOmega = UKismetMathLibrary::SelectFloat(180.f - CRule, CRule + 180, bIsLeftArm);
 	FVector B = HandLocation - UpperArmLocation;
-	UKismetMathLibrary::Vector_Normalize(B, 0.0001);
+	UKismetMathLibrary::Vector_Normalize(B, 0.0001f);
 	FRotator Normal = FindBetweenNormals(UKismetMathLibrary::Vector_Forward(), B);
 	FRotator Rotator = FRotator(UKismetMathLibrary::ComposeRotators(Normal, UKismetMathLibrary::RotatorFromAxisAndAngle(UKismetMathLibrary::GetUpVector(Normal), LBeta)));
 	FTransform T1 = FTransform(Rotator, UpperArmLocation, FVector(1, 1, 1));
@@ -321,7 +323,7 @@ float UOpenMotionComponent::RotateElbowByHandRotation(FTransform LowerArmLocatio
 {
 	FVector RightVector = UKismetMathLibrary::GetRightVector(FRotator(LowerArmLocation.GetRotation()));
 	FVector NormalizedVector = UKismetMathLibrary::ProjectVectorOnToPlane(UKismetMathLibrary::GetForwardVector(HandRotation), RightVector);
-	UKismetMathLibrary::Vector_Normalize(NormalizedVector, 0.0001);
+	UKismetMathLibrary::Vector_Normalize(NormalizedVector, 0.0001f);
 	FVector ForwardVector = UKismetMathLibrary::GetForwardVector(FRotator(LowerArmLocation.GetRotation()));
 	float Length = (NormalizedVector - ForwardVector).Size();
 	float Dot = UKismetMathLibrary::Dot_VectorVector(UKismetMathLibrary::Cross_VectorVector(NormalizedVector, ForwardVector), RightVector);
@@ -411,7 +413,7 @@ FRotator UOpenMotionComponent::FindBetweenNormals(FVector A, FVector B)
 		float Z = UKismetMathLibrary::Cross_VectorVector(A, B).Z;
 		FQuat QQQ = FQuat(X, Y, Z, W);
 
-		UKismetMathLibrary::Quat_Normalize(QQQ, 0.0001);
+		UKismetMathLibrary::Quat_Normalize(QQQ, 0.0001f);
 		return FRotator(QQQ.Rotator());
 	}
 	else
@@ -423,7 +425,7 @@ FRotator UOpenMotionComponent::FindBetweenNormals(FVector A, FVector B)
 		FVector www = UKismetMathLibrary::SelectVector(AVec, BVec, bool(UKismetMathLibrary::Abs(A.X) > UKismetMathLibrary::Abs(A.Y)));
 		FQuat QQQ = FQuat(www.X, www.Y, www.Z, W);
 
-		UKismetMathLibrary::Quat_Normalize(QQQ, 0.0001);
+		UKismetMathLibrary::Quat_Normalize(QQQ, 0.0001f);
 		return FRotator(QQQ.Rotator());
 	}
 }
